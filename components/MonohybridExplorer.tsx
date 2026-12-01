@@ -6,15 +6,15 @@ import { cross, genotypes, percent, crossSummary, appendCross, type Genotype } f
 import { recordKey, parseRecordBook, emptyBook, emptyRecord } from "@/lib/explanationRecords";
 import { getRecessiveCross } from "@/lib/pedigree";
 import styles from "./MonohybridExplorer.module.css";
-export function MonohybridExplorer({ example }: { example?: ReturnType<typeof getRecessiveCross> }) {
+export function MonohybridExplorer({ example, parents }: { example?: ReturnType<typeof getRecessiveCross>; parents?: [Genotype, Genotype] }) {
   const started = useRef(false);
   function measure(action: "result" | "route" | "save" | "download_request" | "record_open") {
     // Send only action names, never genotypes, notes or free text. No pre-consent replay.
     if (!started.current) started.current = trackEvent("monohybrid_start");
     trackEvent(`monohybrid_${action}`);
   }
-  const [p1, setP1] = useState<Genotype>(example?.parents[0] ?? "Aa");
-  const [p2, setP2] = useState<Genotype>(example?.parents[1] ?? "Aa");
+  const [p1, setP1] = useState<Genotype>(example?.parents[0] ?? parents?.[0] ?? "Aa");
+  const [p2, setP2] = useState<Genotype>(example?.parents[1] ?? parents?.[1] ?? "Aa");
   const [showExample, setShowExample] = useState(Boolean(example));
   const [selected, setSelected] = useState(0), [status, setStatus] = useState("");
   const [saved, setSaved] = useState("");

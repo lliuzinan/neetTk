@@ -1,3 +1,4 @@
+import { genotypes } from "@/lib/monohybrid";
 import { ContinueLearning } from "@/components/ContinueLearning";
 import type { Metadata } from "next";
 import Image from "next/image";
@@ -38,7 +39,16 @@ export default async function Home() {
     <header className="studyIntro studyWidth">
       <p className="studyEyebrow">NEET-UG / Independent learning</p>
       <h1>NEET Biology study centre</h1>
-      <p>Follow a chapter. Work through the evidence. Explain the result.</p>
+      <form action={`${base}/tools/monohybrid-cross`} method="get" aria-labelledby="start-cross">
+        <h2 id="start-cross">Build a Punnett square</h2>
+        <p>Choose the two parents to see the possible offspring and trace each probability.</p>
+        <div style={{display:"flex",flexWrap:"wrap",alignItems:"end",gap:"1rem",marginBlock:"1rem"}}>
+          {["p1", "p2"].map((name, i) => <label key={name} style={{display:"grid",gap:4}}>Parent {i + 1}
+            <select name={name} defaultValue="Aa" style={{padding:"0.65rem",minWidth:"7rem",border:"1px solid currentColor",borderRadius:6}}>{genotypes.map(g => <option key={g}>{g}</option>)}</select>
+          </label>)}
+          <button className="studyPrimary" type="submit">Calculate offspring probabilities →</button>
+        </div>
+      </form>
       <div className="studyEntryLinks">
         <Link href={inheritance} prefetch={false}><strong>Start with inheritance <span aria-hidden="true">→</span></strong><span>Alleles, crosses and the conclusions they support</span></Link>
         <Link href="#subjects"><strong>Find a Biology topic <span aria-hidden="true">→</span></strong><span>{topics.length} published guides across {librarySections.length} knowledge areas</span></Link>
